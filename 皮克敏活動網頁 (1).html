@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pikmin Bloom 官方活動</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f2f5f7;
+      margin: 0;
+    }
+
+    .header {
+      background: #2db400;
+      color: white;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header img {
+      height: 30px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .pikmin-img {
+      width: 120px;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
+    button {
+      width: 95%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: #2db400;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .countdown {
+      font-size: 28px;
+      color: #ff3b30;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    .loading {
+      width: 100%;
+      height: 10px;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: #2db400;
+      transition: width 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <img src="https://upload.wikimedia.org/wikipedia/en/2/2d/Pikmin_Bloom_icon.png">
+  Pikmin Bloom 活動中心
+</div>
+
+<!-- 主視覺 -->
+<div style="max-width:900px;margin:20px auto;">
+  <img src="https://lh3.googleusercontent.com/xTdvNDJElT72hOoOK99Y-D5Ee9ef1Mih2mIcbNZOTu3r3lrha4_EAKQU6ZgBoGgi_qvTtjLvZKf6wY1doH21mlggSVDVMQdEPw=e365-pa-nu-w3840" style="width:100%;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,0.15);">
+</div>
+
+<!-- 登入 -->
+<div class="container" id="loginPage">
+  <img class="pikmin-img" src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Red_Pikmin.png">
+  <h2>帳號登入</h2>
+  <input type="text" placeholder="Email 或帳號">
+  <input type="password" placeholder="密碼">
+  <button onclick="goToMain()">登入</button>
+</div>
+
+<!-- 活動頁 -->
+<div class="container" id="mainPage" style="display:none;">
+  <img class="pikmin-img" src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Yellow_Pikmin.png">
+  <h2>🌟 限時蘑菇券活動</h2>
+  <p>官方發送中，剩餘時間：</p>
+  <div class="countdown" id="timer">10</div>
+  <button onclick="fakeLoading()">立即領取</button>
+
+  <div class="loading">
+    <div class="bar" id="bar"></div>
+  </div>
+</div>
+
+<!-- 惡作劇 -->
+<div class="container" id="prankPage" style="display:none;">
+  <img class="pikmin-img" src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Blue_Pikmin.png">
+  <h2>😆 你被騙了</h2>
+  <style>
+    #prankPage h2 { font-size: 36px; }
+  </style>
+  <p>愚人節快樂！</p>
+</div>
+
+<script>
+  function goToMain() {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('mainPage').style.display = 'block';
+    startCountdown();
+  }
+
+  function startCountdown() {
+    let time = 10;
+    let timer = document.getElementById('timer');
+
+    let interval = setInterval(() => {
+      time--;
+      timer.innerText = time;
+
+      if (time <= 0) {
+        clearInterval(interval);
+        showPrank();
+      }
+    }, 1000);
+  }
+
+  function fakeLoading() {
+    let bar = document.getElementById('bar');
+    let width = 0;
+
+    let interval = setInterval(() => {
+      width += 10;
+      bar.style.width = width + '%';
+
+      if (width >= 100) {
+        clearInterval(interval);
+        showPrank();
+      }
+    }, 200);
+  }
+
+  function showPrank() {
+    document.getElementById('mainPage').style.display = 'none';
+    document.getElementById('prankPage').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
